@@ -8,216 +8,277 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FBF8F2;--card:#fff;--ink:#2B2A25;--soft:#6B6A5F;--forest:#3C4A3A;--fl:#DCE3D8;--brass:#8A6A38;--bl:#F0E4CC;--line:#E3DCCB;--danger:#A3453A;--dl:#F6E4E1;--onf:#FBF8F2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151714;--card:#1F221E;--ink:#ECE8DD;--soft:#A5A396;--forest:#4F6B4C;--fl:#2A3328;--brass:#D2AE72;--bl:#3A3326;--line:#33362F;--danger:#E58A7D;--dl:#3A2522;--onf:#fff;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#151714;--card:#1F221E;--ink:#ECE8DD;--soft:#A5A396;--forest:#4F6B4C;--fl:#2A3328;--brass:#D2AE72;--bl:#3A3326;--line:#33362F;--danger:#E58A7D;--dl:#3A2522;--onf:#fff;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#FBF8F2;--card:#fff;--ink:#2B2A25;--soft:#6B6A5F;--forest:#3C4A3A;--fl:#DCE3D8;--brass:#8A6A38;--bl:#F0E4CC;--line:#E3DCCB;--danger:#A3453A;--dl:#F6E4E1;--onf:#FBF8F2;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#151714;--card:#1F221E;--ink:#ECE8DD;--soft:#A5A396;--forest:#4F6B4C;--fl:#2A3328;--brass:#D2AE72;--bl:#3A3326;--line:#33362F;--danger:#E58A7D;--dl:#3A2522;--onf:#fff;color-scheme:dark}}
 *,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.45}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--forest);z-index:10}
-h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0 0 6px}
-h2{font-size:28px}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0 0 6px}h2{font-size:28px}
 .wrap{max-width:480px;margin:0 auto;padding:0 16px 96px}
 .sub{color:var(--soft);font-size:14px;margin:0 0 16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 label{display:block;font-size:13px;color:var(--soft);margin:2px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);margin-bottom:8px}
 textarea{font-size:12px;word-break:break-all}
-.row{display:flex;gap:8px}.row input,.row select{margin-bottom:0}.row+.row,.card .row{margin-top:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row input,.row select{margin-bottom:0;flex:1;min-width:0}
 button{border:1px solid var(--forest);background:var(--forest);color:var(--onf);border-radius:8px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
 button.ghost{background:transparent;color:var(--forest)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.ghost{color:var(--ink);border-color:var(--soft)}}
-button.big{width:100%;padding:16px;margin-bottom:10px;font-size:16px;text-align:left}
-button.big span{display:block;font-size:13px;opacity:.8;margin-top:2px}
+@media (prefers-color-scheme:dark){button.ghost{color:var(--ink);border-color:var(--soft)}}
 button.small{padding:6px 10px;font-size:12px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button:disabled{opacity:.6}
 .pad{padding-top:28px}
+.seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1}
 .dots{display:flex;gap:6px;margin-bottom:18px}.dots i{height:4px;flex:1;border-radius:2px;background:var(--line)}.dots i.on{background:var(--forest)}
 .err{color:var(--danger);font-size:13px;min-height:18px;margin:0 0 8px}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--forest);color:var(--onf);padding:12px 16px 12px;margin:0 -16px 14px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--forest);color:var(--onf);padding:12px 16px;margin:0 -16px 14px}
 .top .l1{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.top .nm{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;line-height:1.1}
-.top .ds{font-size:12px;opacity:.8}
+.nm{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;line-height:1.1}.ds{font-size:12px;opacity:.85}
 .top button.ghost{color:var(--onf);border-color:rgba(255,255,255,.5)}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stat{background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;text-align:left;color:var(--onf);border:0;white-space:normal}
-.stat span{display:block;font-size:12px;opacity:.85}
-.stat b{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.1}
+.stat span{display:block;font-size:12px;opacity:.85}.stat b{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;line-height:1.1;font-weight:600}
 .stat.over{background:var(--danger)}
-.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}.item input[type=checkbox]{width:20px;height:20px;margin:0}
-.item .t{flex:1;font-size:14px}.item .m{font-size:12px;color:var(--soft)}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.item input[type=checkbox]{width:20px;height:20px;margin:0}
+.item .t{flex:1;font-size:14px;min-width:0;overflow-wrap:anywhere}.item .m{font-size:12px;color:var(--soft)}
 .item.done .t{text-decoration:line-through;color:var(--soft)}
 .del{background:none;border:0;color:var(--danger);font-size:20px;padding:0 6px}
 .badge{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--bl);color:var(--brass);border:0}
 .badge.confirmed{background:var(--fl);color:var(--forest)}.badge.declined{background:var(--dl);color:var(--danger)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.confirmed{color:#B5D1B0}}
+@media (prefers-color-scheme:dark){.badge.confirmed{color:#B5D1B0}}
 .empty{text-align:center;color:var(--soft);font-size:13px;padding:16px 0}
 .pair{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;white-space:normal}
 .pair b{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;display:block}.pair span{font-size:13px;color:var(--soft)}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;max-width:480px;margin:0 auto;padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
 .tab{flex:1;background:none;border:0;border-radius:0;color:var(--soft);padding:12px 0;font-size:12px}
 .tab.active{color:var(--forest);font-weight:500;box-shadow:inset 0 2px 0 var(--forest)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tab.active{color:var(--ink);box-shadow:inset 0 2px 0 var(--brass)}}
+@media (prefers-color-scheme:dark){.tab.active{color:var(--ink);box-shadow:inset 0 2px 0 var(--brass)}}
 .note{font-size:13px;color:var(--soft);margin:0 0 10px}
-.ok{font-size:13px;color:var(--forest);min-height:18px;margin:6px 0 0}
+.code{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:.08em;text-align:center;padding:10px;background:var(--bg);border-radius:8px;margin-bottom:8px;user-select:all}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:448px;margin:0 auto;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:14px;z-index:20}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="v-welcome" class="pad" hidden>
-    <h1 style="font-size:34px">Планувальник весілля</h1>
-    <p class="sub">Завдання, бюджет і гості в одному місці. Хто ви?</p>
-    <button class="big" onclick="setRole('couple')">Я наречений або наречена<span>Створимо ваш планувальник за три кроки</span></button>
-    <button class="big ghost" onclick="setRole('host')">Я ведучий або підрядник<span>Ведіть кілька пар в одному застосунку</span></button>
-  </div>
-
-  <div id="v-host" class="pad" hidden>
-    <h2>Ваш профіль</h2>
-    <p class="sub">Як вас називати у застосунку?</p>
-    <div class="card"><label>Ім’я або назва</label><input id="hn" type="text" placeholder="Наприклад: Ведучий Олег"></div>
-    <p class="err" id="herr"></p>
-    <button onclick="saveHost()">Продовжити</button>
-  </div>
-
-  <div id="v-dash" class="pad" hidden></div>
-  <div id="v-wiz" class="pad" hidden></div>
-
-  <div id="v-app" hidden>
-    <div class="top" id="top"></div>
-    <div id="body"></div>
-    <div class="tabs" id="tabs"></div>
-  </div>
-</div>
-
+<div class="wrap" id="root"><div class="pad"><p class="sub">Завантаження…</p></div></div>
+<div id="toast" hidden role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
-const KEY='wp2';
-let S={role:null,host:'',couples:[],active:null},wiz=null,tab='tasks',arm=false;
+const SUPABASE_URL='https://xbravsrionhfoziwrrzt.supabase.co';
+const SUPABASE_KEY='sb_publishable_LX1hIcs8obGuEIAu_PTVsg_qCFKxT3_';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let U=null,P={role:'couple'},couples=[],cur=null,D={tasks:[],exp:[],guests:[]},tab='tasks',wiz=null,mode='in',ch=null,arm=false,rt=null,ready=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('uk-UA');
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const cur=()=>S.couples.find(c=>c.id===S.active);
-function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&Array.isArray(o.couples))S=Object.assign(S,o);}}catch(e){}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const host=()=>P.role==='host';
+function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,4000);}
+const TR={'Invalid login credentials':'Невірний e-mail або пароль.','Email not confirmed':'Спершу підтвердіть e-mail за листом.','User already registered':'Цей e-mail уже зареєстровано.','invalid code':'Код не знайдено. Перевірте його.'};
+const tr=m=>TR[m]||(/at least|Password/i.test(m)?'Пароль має містити щонайменше 8 символів.':m);
+async function run(p){const r=await p;if(r&&r.error){toast(tr(r.error.message));return null;}return r||{};}
 function daysLeft(s){if(!s)return null;const[y,m,d]=s.split('-').map(Number),n=new Date();return Math.round((new Date(y,m-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);}
 function fdate(s){if(!s)return'';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('uk-UA',{day:'numeric',month:'long',year:'numeric'});}
-function names(c){return esc(c.bn)+' і '+esc(c.gn);}
-function surn(c){return c.bs&&c.gs&&c.bs!==c.gs?esc(c.bs)+' / '+esc(c.gs):esc(c.bs||c.gs||'');}
+const names=c=>esc(c.bride_name)+' і '+esc(c.groom_name);
+const surn=c=>c.bride_surname&&c.groom_surname&&c.bride_surname!==c.groom_surname?esc(c.bride_surname)+' / '+esc(c.groom_surname):esc(c.bride_surname||c.groom_surname||'');
 
-function show(id){['v-welcome','v-host','v-dash','v-wiz','v-app'].forEach(x=>$(x).hidden=x!==id);window.scrollTo(0,0);}
-function view(){
-  if(wiz){renderWiz();show('v-wiz');return;}
-  if(!S.role){show('v-welcome');return;}
-  if(S.role==='host'&&!S.host){show('v-host');return;}
-  if(!cur()&&S.couples.length&&S.role==='couple')S.active=S.couples[0].id;
-  if(!cur()){
-    if(S.role==='host'){renderDash();show('v-dash');return;}
-    startWiz();return;
+/* ---------- старт і вхід ---------- */
+async function init(){
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&U){U=null;cur=null;couples=[];view();}});
+  const{data}=await sb.auth.getSession();
+  if(data.session){U=data.session.user;await boot();}else{ready=true;view();}
+}
+async function boot(){
+  const p=await sb.from('profiles').select('*').eq('id',U.id).maybeSingle();
+  P=p.data||{role:'couple'};
+  await loadCouples();
+  ready=true;
+  if(!host()&&couples.length)await openC(couples[0].id);else view();
+}
+async function loadCouples(){const r=await sb.from('couples').select('*').order('created_at');couples=r.data||[];}
+async function doAuth(){
+  const email=$('em').value.trim(),pw=$('pw').value;
+  if(!email||!pw){$('aerr').textContent='Вкажіть e-mail і пароль.';return;}
+  $('go').disabled=true;
+  if(mode==='up'){
+    const r=await sb.auth.signUp({email,password:pw,options:{data:{role:$('rl').value,display_name:$('dn').value.trim()},emailRedirectTo:location.origin+location.pathname}});
+    $('go').disabled=false;
+    if(r.error){$('aerr').textContent=tr(r.error.message);return;}
+    if(!r.data.session){$('v').innerHTML='<h2>Перевірте пошту</h2><p class="sub">Ми надіслали лист на '+esc(email)+'. Натисніть посилання в ньому, а потім увійдіть.</p><button onclick="mode=\'in\';view()">До входу</button>';return;}
+    U=r.data.user;await boot();
+  }else{
+    const r=await sb.auth.signInWithPassword({email,password:pw});
+    $('go').disabled=false;
+    if(r.error){$('aerr').textContent=tr(r.error.message);return;}
+    U=r.data.user;await boot();
   }
-  renderApp();show('v-app');
 }
-function setRole(r){S.role=r;save();view();}
-function saveHost(){const v=$('hn').value.trim();if(!v){$('herr').textContent='Вкажіть ім’я або назву.';return;}S.host=v;save();view();}
+async function logout(){if(ch)sb.removeChannel(ch);ch=null;await sb.auth.signOut();U=null;cur=null;couples=[];mode='in';view();}
 
-function renderDash(){
-  $('v-dash').innerHTML='<h2>Мої пари</h2><p class="sub">'+esc(S.host)+'</p>'+
-  (S.couples.length?S.couples.map(c=>{const n=daysLeft(c.date);return '<button class="pair" onclick="openC(\''+c.id+'\')"><b>'+names(c)+'</b><span>'+fdate(c.date)+(n!=null&&n>=0?', залишилось днів: '+n:'')+'</span></button>';}).join(''):'<div class="card"><div class="empty">Пар ще немає. Додайте першу.</div></div>')+
-  '<button onclick="startWiz()">Додати пару</button> <button class="ghost" onclick="setRole(null)">Змінити роль</button>';
+/* ---------- екрани ---------- */
+function view(){
+  const r=$('root');
+  if(!ready){return;}
+  if(!U){r.innerHTML='<div class="pad" id="v">'+authH()+'</div>';return;}
+  if(wiz){r.innerHTML='<div class="pad" id="v">'+wizH()+'</div>';return;}
+  if(!cur){r.innerHTML='<div class="pad" id="v">'+(host()?dashH():startH())+'</div>';return;}
+  r.innerHTML=appH();
 }
-function openC(id){S.active=id;tab='tasks';arm=false;save();view();}
-function toDash(){S.active=null;view();}
+function authH(){
+  return '<h1 style="font-size:34px">Планувальник весілля</h1><p class="sub">Завдання, бюджет і гості, які бачать усі, хто веде підготовку.</p>'+
+  '<div class="seg"><button class="'+(mode==='in'?'':'ghost')+'" onclick="mode=\'in\';view()">Вхід</button><button class="'+(mode==='up'?'':'ghost')+'" onclick="mode=\'up\';view()">Реєстрація</button></div><div class="card">'+
+  (mode==='up'?'<label>Хто ви?</label><select id="rl"><option value="couple">Наречений або наречена</option><option value="host">Ведучий або підрядник</option></select><label>Ім’я</label><input id="dn" type="text" autocomplete="name">':'')+
+  '<label>E-mail</label><input id="em" type="email" autocomplete="email"><label>Пароль</label><input id="pw" type="password" autocomplete="'+(mode==='up'?'new-password':'current-password')+'" placeholder="Не менше 8 символів"></div><p class="err" id="aerr"></p><button id="go" onclick="doAuth()">'+(mode==='up'?'Створити акаунт':'Увійти')+'</button>';
+}
+function joinH(){return '<div class="card"><label>Маєте код пари?</label><div class="row"><input id="jc" type="text" placeholder="Код запрошення" autocapitalize="off"><button class="ghost" onclick="joinC()">Приєднатися</button></div></div>';}
+function startH(){return '<h2>Вітаємо!</h2><p class="sub">Створіть свій планувальник або приєднайтеся до пари, яку веде ваш ведучий.</p><button style="width:100%;margin-bottom:12px" onclick="startWiz()">Створити планувальник</button>'+joinH()+'<button class="ghost" onclick="logout()">Вийти</button>';}
+function dashH(){
+  return '<h2>Мої пари</h2><p class="sub">'+esc(P.display_name||'')+'</p>'+
+  (couples.length?couples.map(c=>{const n=daysLeft(c.wedding_date);return '<button class="pair" onclick="openC(\''+c.id+'\')"><b>'+names(c)+'</b><span>'+fdate(c.wedding_date)+(n!=null&&n>=0?', залишилось днів: '+n:'')+'</span></button>';}).join(''):'<div class="card"><div class="empty">Пар ще немає. Додайте першу.</div></div>')+
+  '<button onclick="startWiz()" style="margin-bottom:12px">Додати пару</button>'+joinH()+'<button class="ghost" onclick="logout()">Вийти</button>';
+}
+async function joinC(){
+  const c=$('jc').value.trim();if(!c)return;
+  const r=await run(sb.rpc('join_couple',{code:c}));if(!r)return;
+  await loadCouples();await openC(r.data);
+}
+async function openC(id){cur=couples.find(c=>c.id===id)||null;tab='tasks';arm=false;wiz=null;if(!cur){view();return;}await reload();sub();view();}
+function toDash(){cur=null;if(ch)sb.removeChannel(ch);ch=null;loadCouples().then(view);view();}
 
+/* ---------- майстер створення пари ---------- */
 function startWiz(){wiz={step:1,d:{}};view();}
-function renderWiz(){
-  const s=wiz.step,d=wiz.d;
+function wizH(){
+  const s=wiz.step,d=wiz.d,v=k=>esc(d[k]);
   let h='<div class="dots">'+[1,2,3].map(i=>'<i class="'+(i<=s?'on':'')+'"></i>').join('')+'</div>';
-  if(s===1)h+='<h2>Хто одружується?</h2><p class="sub">Вкажіть імена й прізвища наречених.</p><div class="card"><label>Наречена</label><input id="w1" type="text" placeholder="Ім’я" value="'+esc(d.bn)+'"><input id="w2" type="text" placeholder="Прізвище" value="'+esc(d.bs)+'"><label>Наречений</label><input id="w3" type="text" placeholder="Ім’я" value="'+esc(d.gn)+'"><input id="w4" type="text" placeholder="Прізвище" value="'+esc(d.gs)+'"></div>';
-  if(s===2)h+='<h2>Коли весілля?</h2><p class="sub">За цією датою рахуємо відлік днів.</p><div class="card"><label>Дата весілля</label><input id="w5" type="date" value="'+esc(d.date)+'"></div>';
-  if(s===3)h+='<h2>Який бюджет?</h2><p class="sub">Можна пропустити й повернутися до цього пізніше.</p><div class="card"><label>Загальний бюджет, грн</label><input id="w6" type="number" inputmode="decimal" placeholder="Наприклад: 400000" value="'+esc(d.budget||'')+'"></div>';
-  h+='<p class="err" id="werr"></p><div class="row">';
-  if(s>1||S.role==='host')h+='<button class="ghost" onclick="wizBack()">'+(s>1?'Назад':'Скасувати')+'</button>';
-  h+='<button style="flex:1" onclick="wizNext()">'+(s<3?'Далі':'Готово')+'</button>';
-  if(s===3)h+='<button class="ghost" onclick="finishWiz(true)">Пропустити</button>';
-  $('v-wiz').innerHTML=h+'</div>';
+  if(s===1)h+='<h2>Хто одружується?</h2><p class="sub">Вкажіть імена й прізвища наречених.</p><div class="card"><label>Наречена</label><input id="w1" placeholder="Ім’я" value="'+v('bn')+'"><input id="w2" placeholder="Прізвище" value="'+v('bs')+'"><label>Наречений</label><input id="w3" placeholder="Ім’я" value="'+v('gn')+'"><input id="w4" placeholder="Прізвище" value="'+v('gs')+'"></div>';
+  if(s===2)h+='<h2>Коли весілля?</h2><p class="sub">За цією датою рахуємо відлік днів.</p><div class="card"><label>Дата весілля</label><input id="w5" type="date" value="'+v('date')+'"></div>';
+  if(s===3)h+='<h2>Який бюджет?</h2><p class="sub">Можна пропустити й повернутися до цього пізніше.</p><div class="card"><label>Загальний бюджет, грн</label><input id="w6" type="number" inputmode="decimal" placeholder="Наприклад: 400000" value="'+v('budget')+'"></div>';
+  h+='<p class="err" id="werr"></p><div class="row"><button class="ghost" onclick="wizBack()">'+(s>1?'Назад':'Скасувати')+'</button><button style="flex:1" onclick="wizNext()">'+(s<3?'Далі':'Готово')+'</button>'+(s===3?'<button class="ghost" onclick="finishWiz(true)">Пропустити</button>':'')+'</div>';
+  return h;
 }
 function wizBack(){if(wiz.step>1)wiz.step--;else wiz=null;view();}
 function wizNext(){
-  const s=wiz.step,d=wiz.d,v=id=>$(id).value.trim(),err=t=>{$('werr').textContent=t;};
-  if(s===1){d.bn=v('w1');d.bs=v('w2');d.gn=v('w3');d.gs=v('w4');if(!d.bn||!d.gn){err('Вкажіть імена обох наречених.');return;}}
-  if(s===2){d.date=v('w5');if(!d.date){err('Оберіть дату весілля.');return;}}
-  if(s===3){d.budget=parseFloat(v('w6'))||0;finishWiz(false);return;}
+  const s=wiz.step,d=wiz.d,v=id=>$(id).value.trim(),er=t=>{$('werr').textContent=t;};
+  if(s===1){d.bn=v('w1');d.bs=v('w2');d.gn=v('w3');d.gs=v('w4');if(!d.bn||!d.gn){er('Вкажіть імена обох наречених.');return;}}
+  if(s===2){d.date=v('w5');if(!d.date){er('Оберіть дату весілля.');return;}}
+  if(s===3){d.budget=v('w6');finishWiz(false);return;}
   wiz.step++;view();
 }
-function finishWiz(skip){
-  const d=wiz.d,c={id:uid(),bn:d.bn,bs:d.bs||'',gn:d.gn,gs:d.gs||'',date:d.date,budget:(skip||!d.budget)?null:d.budget,tasks:[],exp:[],guests:[]};
-  S.couples.push(c);S.active=c.id;wiz=null;tab='tasks';save();view();
+async function newCouple(d,budget){
+  const r=await run(sb.from('couples').insert({bride_name:d.bn.slice(0,80),bride_surname:(d.bs||'').slice(0,80),groom_name:d.gn.slice(0,80),groom_surname:(d.gs||'').slice(0,80),wedding_date:d.date,budget:budget>0?budget:null}).select().single());
+  return r&&r.data;
+}
+async function finishWiz(skip){
+  const d=wiz.d,c=await newCouple(d,skip?0:parseFloat(d.budget)||0);if(!c)return;
+  wiz=null;await loadCouples();await openC(c.id);
 }
 
-function go(t){tab=t;arm=false;renderApp();window.scrollTo(0,0);}
-function renderApp(){
-  const c=cur(),n=daysLeft(c.date),spent=c.exp.reduce((s,x)=>s+x.a,0),left=(c.budget||0)-spent;
+/* ---------- дані пари ---------- */
+async function reload(){
+  if(!cur)return;
+  const id=cur.id,[t,e,g,c]=await Promise.all([
+    sb.from('tasks').select('*').eq('couple_id',id).order('created_at'),
+    sb.from('expenses').select('*').eq('couple_id',id).order('created_at'),
+    sb.from('guests').select('*').eq('couple_id',id).order('created_at'),
+    sb.from('couples').select('*').eq('id',id).maybeSingle()]);
+  D={tasks:t.data||[],exp:e.data||[],guests:g.data||[]};
+  if(c.data)cur=c.data;
+}
+function sub(){
+  if(ch)sb.removeChannel(ch);ch=null;if(!cur)return;
+  const id=cur.id;ch=sb.channel('c'+id);
+  ['tasks','expenses','guests','couples'].forEach(t=>ch.on('postgres_changes',{event:'*',schema:'public',table:t,filter:(t==='couples'?'id':'couple_id')+'=eq.'+id},rl));
+  ch.subscribe();
+}
+function rl(){
+  clearTimeout(rt);
+  rt=setTimeout(async function f(){
+    const a=document.activeElement;
+    if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=='checkbox'&&a.value){rt=setTimeout(f,1500);return;}
+    await reload();view();
+  },300);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cur)rl();});
+async function mut(p){const r=await run(p);if(r){await reload();view();}}
+
+function go(t){tab=t;arm=false;view();window.scrollTo(0,0);}
+function appH(){
+  const c=cur,n=daysLeft(c.wedding_date),b=c.budget==null?null:Number(c.budget),spent=D.exp.reduce((s,x)=>s+Number(x.amount),0),left=(b||0)-spent;
   const days=n>0?n+' дн.':n===0?'Сьогодні!':'Вже було';
-  const over=c.budget&&left<0?' over':'';
-  $('top').innerHTML='<div class="l1"><div><div class="nm">'+names(c)+'</div><div class="ds">'+surn(c)+(surn(c)?', ':'')+fdate(c.date)+'</div></div>'+(S.role==='host'?'<button class="ghost small" onclick="toDash()">Мої пари</button>':'')+'</div>'+
-  '<div class="st"><div class="stat"><span>До весілля</span><b>'+days+'</b></div><button class="stat'+over+'" onclick="go(\'budget\')"><span>Залишок бюджету</span><b>'+(c.budget?fmt(left)+' грн':'Задати')+'</b></button></div>';
   const T=[['tasks','Завдання'],['budget','Бюджет'],['guests','Гості'],['more','Ще']];
-  $('tabs').innerHTML=T.map(t=>'<button class="tab'+(tab===t[0]?' active':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>').join('');
-  $('body').innerHTML=tab==='tasks'?tasksH(c):tab==='budget'?budgetH(c):tab==='guests'?guestsH(c):moreH(c);
+  return '<div class="top"><div class="l1"><div><div class="nm">'+names(c)+'</div><div class="ds">'+surn(c)+(surn(c)?', ':'')+fdate(c.wedding_date)+'</div></div>'+(host()?'<button class="ghost small" onclick="toDash()">Мої пари</button>':'')+'</div>'+
+  '<div class="st"><div class="stat"><span>До весілля</span><b>'+days+'</b></div><button class="stat'+(b&&left<0?' over':'')+'" onclick="go(\'budget\')"><span>Залишок бюджету</span><b>'+(b?fmt(left)+' грн':'Задати')+'</b></button></div></div>'+
+  (tab==='tasks'?tasksH():tab==='budget'?budgetH(b,spent):tab==='guests'?guestsH():moreH())+
+  '<div class="tabs">'+T.map(t=>'<button class="tab'+(tab===t[0]?' active':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>';
 }
 const rm=(fn,id)=>'<button class="del" aria-label="Видалити" onclick="'+fn+'(\''+id+'\')">&times;</button>';
 
-function tasksH(c){
-  const L=c.tasks.slice().sort((a,b)=>(a.d||'9').localeCompare(b.d||'9'));
-  return '<div class="card"><input id="tt" type="text" placeholder="Наприклад: обрати фотографа"><div class="row"><input id="td" type="date"><button onclick="addTask()">Додати</button></div></div><div class="card">'+
-  (L.length?L.map(t=>'<div class="item'+(t.done?' done':'')+'"><input type="checkbox"'+(t.done?' checked':'')+' onchange="togTask(\''+t.id+'\')"><div class="t">'+esc(t.t)+(t.d?'<div class="m">до '+fdate(t.d)+'</div>':'')+'</div>'+rm('delTask',t.id)+'</div>').join(''):'<div class="empty">Завдань поки немає. Додайте перше.</div>')+'</div>';
+function tasksH(){
+  const L=D.tasks.slice().sort((a,b)=>(a.due_date||'9').localeCompare(b.due_date||'9'));
+  return '<div class="card"><input id="tt" placeholder="Наприклад: обрати фотографа"><div class="row"><input id="td" type="date"><button onclick="addTask()">Додати</button></div></div><div class="card">'+
+  (L.length?L.map(t=>'<div class="item'+(t.done?' done':'')+'"><input type="checkbox"'+(t.done?' checked':'')+' onchange="togTask(\''+t.id+'\','+!t.done+')"><div class="t">'+esc(t.title)+(t.due_date?'<div class="m">до '+fdate(t.due_date)+'</div>':'')+'</div>'+rm('delTask',t.id)+'</div>').join(''):'<div class="empty">Завдань поки немає. Додайте перше.</div>')+'</div>';
 }
-function addTask(){const c=cur(),t=$('tt').value.trim();if(!t)return;c.tasks.push({id:uid(),t,d:$('td').value,done:false});save();renderApp();}
-function togTask(id){const t=cur().tasks.find(x=>x.id===id);if(t){t.done=!t.done;save();renderApp();}}
-function delTask(id){const c=cur();c.tasks=c.tasks.filter(x=>x.id!==id);save();renderApp();}
+function addTask(){const t=$('tt').value.trim();if(!t)return;mut(sb.from('tasks').insert({couple_id:cur.id,title:t.slice(0,300),due_date:$('td').value||null}));}
+function togTask(id,v){mut(sb.from('tasks').update({done:v}).eq('id',id));}
+function delTask(id){mut(sb.from('tasks').delete().eq('id',id));}
 
-function budgetH(c){
-  const spent=c.exp.reduce((s,x)=>s+x.a,0);
-  return '<div class="card"><label>Загальний бюджет, грн</label><div class="row"><input id="bt" type="number" inputmode="decimal" value="'+esc(c.budget||'')+'"><button onclick="setBudget()">Зберегти</button></div></div>'+
-  '<div class="card"><input id="ec" type="text" placeholder="Стаття витрат: зала, сукня…"><div class="row"><input id="ea" type="number" inputmode="decimal" placeholder="Сума, грн"><button onclick="addExp()">Додати</button></div></div><div class="card">'+
-  (c.exp.length?c.exp.map(x=>'<div class="item"><div class="t">'+esc(x.c)+'<div class="m">'+fmt(x.a)+' грн</div></div>'+rm('delExp',x.id)+'</div>').join('')+'<div class="item"><div class="t"><b>Витрачено: '+fmt(spent)+' грн</b></div></div>':'<div class="empty">Витрат ще немає.</div>')+'</div>';
+function budgetH(b,spent){
+  return '<div class="card"><label>Загальний бюджет, грн</label><div class="row"><input id="bt" type="number" inputmode="decimal" value="'+esc(b||'')+'"><button onclick="setBudget()">Зберегти</button></div></div>'+
+  '<div class="card"><input id="ec" placeholder="Стаття витрат: зала, сукня…"><div class="row"><input id="ea" type="number" inputmode="decimal" placeholder="Сума, грн"><button onclick="addExp()">Додати</button></div></div><div class="card">'+
+  (D.exp.length?D.exp.map(x=>'<div class="item"><div class="t">'+esc(x.category)+'<div class="m">'+fmt(Number(x.amount))+' грн</div></div>'+rm('delExp',x.id)+'</div>').join('')+'<div class="item"><div class="t"><b>Витрачено: '+fmt(spent)+' грн</b></div></div>':'<div class="empty">Витрат ще немає.</div>')+'</div>';
 }
-function setBudget(){const v=parseFloat($('bt').value);cur().budget=v>0?v:null;save();renderApp();}
-function addExp(){const c=cur(),n=$('ec').value.trim(),a=parseFloat($('ea').value);if(!n||!(a>0))return;c.exp.push({id:uid(),c:n,a});save();renderApp();}
-function delExp(id){const c=cur();c.exp=c.exp.filter(x=>x.id!==id);save();renderApp();}
+function setBudget(){const v=parseFloat($('bt').value);mut(sb.from('couples').update({budget:v>0?v:null}).eq('id',cur.id));}
+function addExp(){const n=$('ec').value.trim(),a=parseFloat($('ea').value);if(!n||!(a>=0)||isNaN(a))return;mut(sb.from('expenses').insert({couple_id:cur.id,category:n.slice(0,200),amount:a}));}
+function delExp(id){mut(sb.from('expenses').delete().eq('id',id));}
 
 const SL={invited:'Запрошено',confirmed:'Підтвердив(ла)',declined:'Відмовився(лась)'};
-function guestsH(c){
-  const k=s=>c.guests.filter(g=>g.s===s).length;
-  return '<div class="card"><input id="gn" type="text" placeholder="Ім’я гостя"><div class="row"><select id="gs"><option value="invited">Запрошено</option><option value="confirmed">Підтвердив(ла)</option><option value="declined">Відмовився(лась)</option></select><button onclick="addGuest()">Додати</button></div></div>'+
-  '<div class="card"><div class="m" style="font-size:13px;color:var(--soft);margin-bottom:6px">Усього: '+c.guests.length+'. Підтвердили: '+k('confirmed')+'. Чекаємо: '+k('invited')+'. Відмовились: '+k('declined')+'.</div>'+
-  (c.guests.length?c.guests.map(g=>'<div class="item"><div class="t">'+esc(g.n)+'</div><button class="badge '+g.s+'" onclick="cycGuest(\''+g.id+'\')">'+SL[g.s]+'</button>'+rm('delGuest',g.id)+'</div>').join(''):'<div class="empty">Список гостей порожній.</div>')+'</div>';
+function guestsH(){
+  const k=s=>D.guests.filter(g=>g.status===s).length;
+  return '<div class="card"><input id="gn" placeholder="Ім’я гостя"><div class="row"><select id="gs"><option value="invited">Запрошено</option><option value="confirmed">Підтвердив(ла)</option><option value="declined">Відмовився(лась)</option></select><button onclick="addGuest()">Додати</button></div></div>'+
+  '<div class="card"><p class="note">Усього: '+D.guests.length+'. Підтвердили: '+k('confirmed')+'. Чекаємо: '+k('invited')+'. Відмовились: '+k('declined')+'.</p>'+
+  (D.guests.length?D.guests.map(g=>'<div class="item"><div class="t">'+esc(g.name)+'</div><button class="badge '+g.status+'" onclick="cycGuest(\''+g.id+'\')">'+SL[g.status]+'</button>'+rm('delGuest',g.id)+'</div>').join(''):'<div class="empty">Список гостей порожній.</div>')+'</div>';
 }
-function addGuest(){const n=$('gn').value.trim();if(!n)return;cur().guests.push({id:uid(),n,s:$('gs').value});save();renderApp();}
-function cycGuest(id){const o=['invited','confirmed','declined'],g=cur().guests.find(x=>x.id===id);g.s=o[(o.indexOf(g.s)+1)%3];save();renderApp();}
-function delGuest(id){const c=cur();c.guests=c.guests.filter(x=>x.id!==id);save();renderApp();}
+function addGuest(){const n=$('gn').value.trim();if(!n)return;mut(sb.from('guests').insert({couple_id:cur.id,name:n.slice(0,200),status:$('gs').value}));}
+function cycGuest(id){const o=['invited','confirmed','declined'],g=D.guests.find(x=>x.id===id);mut(sb.from('guests').update({status:o[(o.indexOf(g.status)+1)%3]}).eq('id',id));}
+function delGuest(id){mut(sb.from('guests').delete().eq('id',id));}
 
-function moreH(c){
-  return '<div class="card"><label>Наречена</label><input id="e1" type="text" placeholder="Ім’я" value="'+esc(c.bn)+'"><input id="e2" type="text" placeholder="Прізвище" value="'+esc(c.bs)+'"><label>Наречений</label><input id="e3" type="text" placeholder="Ім’я" value="'+esc(c.gn)+'"><input id="e4" type="text" placeholder="Прізвище" value="'+esc(c.gs)+'"><label>Дата весілля</label><input id="e5" type="date" value="'+esc(c.date)+'"><button onclick="saveEdit()">Зберегти зміни</button></div>'+
-  '<div class="card"><label>Резервний код</label><p class="note">Дані зберігаються лише на цьому пристрої. Щоб перенести їх на інший телефон: створіть код, надішліть собі, а на іншому телефоні вставте сюди й натисніть «Відновити». Відновлення замінює пари на тому пристрої.</p><textarea id="bk" rows="4" placeholder="Тут з’явиться код"></textarea><div class="row"><button class="ghost" onclick="mkCode()">Створити код</button><button class="ghost" onclick="cpCode()">Скопіювати</button><button class="ghost" onclick="impCode()">Відновити</button></div><p class="ok" id="bmsg"></p></div>'+
-  '<div class="card"><div class="row">'+(S.role==='host'?'<button class="ghost" onclick="toDash()">Мої пари</button>':'')+'<button class="ghost" onclick="setRole(null)">Змінити роль</button><button class="ghost" style="color:var(--danger);border-color:var(--danger)" onclick="delCouple()">'+(arm?'Підтвердити видалення':'Видалити пару')+'</button></div></div>';
+function moreH(){
+  const c=cur,mine=c.created_by===U.id;
+  return '<div class="card"><label>Код запрошення</label><div class="code">'+esc(c.invite_code)+'</div><p class="note">Надішліть цей код нареченим або ведучому. Вони реєструються й вводять його, після чого бачать ті самі дані. Ділитися кодом варто лише з тими, кому довіряєте.</p><button class="ghost" onclick="cpCode()">Скопіювати код</button></div>'+
+  '<div class="card"><label>Наречена</label><input id="e1" placeholder="Ім’я" value="'+esc(c.bride_name)+'"><input id="e2" placeholder="Прізвище" value="'+esc(c.bride_surname)+'"><label>Наречений</label><input id="e3" placeholder="Ім’я" value="'+esc(c.groom_name)+'"><input id="e4" placeholder="Прізвище" value="'+esc(c.groom_surname)+'"><label>Дата весілля</label><input id="e5" type="date" value="'+esc(c.wedding_date)+'"><button onclick="saveEdit()">Зберегти зміни</button></div>'+
+  '<div class="card"><label>Перенести дані зі старої версії</label><p class="note">Вставте резервний код зі старої версії застосунку. '+(host()?'Для кожної пари з коду створиться нова пара.':'Завдання, витрати й гості додадуться до цієї пари.')+'</p><textarea id="bk" rows="3"></textarea><button class="ghost" onclick="imp()">Імпортувати</button></div>'+
+  '<div class="card"><div class="row"><button class="ghost" onclick="logout()">Вийти</button>'+(mine?'<button class="ghost" style="color:var(--danger);border-color:var(--danger)" onclick="delCouple()">'+(arm?'Підтвердити видалення':'Видалити пару')+'</button>':'<button class="ghost" onclick="leave()">'+(arm?'Підтвердити вихід':'Вийти з пари')+'</button>')+'</div></div>';
 }
-function saveEdit(){const c=cur(),v=id=>$(id).value.trim();if(!v('e1')||!v('e3')||!v('e5')){$('bmsg').textContent='Імена й дата обов’язкові.';return;}c.bn=v('e1');c.bs=v('e2');c.gn=v('e3');c.gs=v('e4');c.date=v('e5');save();renderApp();}
-function delCouple(){if(!arm){arm=true;renderApp();return;}S.couples=S.couples.filter(x=>x.id!==S.active);S.active=null;arm=false;save();view();}
-function msg(t){$('bmsg').textContent=t;}
-function mkCode(){$('bk').value=btoa(unescape(encodeURIComponent(JSON.stringify({host:S.host,couples:S.couples}))));msg('Код створено.');}
-async function cpCode(){const t=$('bk');if(!t.value)mkCode();try{await navigator.clipboard.writeText(t.value);msg('Скопійовано.');}catch(e){t.select();msg('Код виділено, скопіюйте його вручну.');}}
-function impCode(){
-  try{
-    const o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));
-    if(!o||!Array.isArray(o.couples))throw 0;
-    S.couples=o.couples.map(c=>Object.assign({tasks:[],exp:[],guests:[]},c));
-    if(o.host&&!S.host)S.host=o.host;
-    S.active=S.couples.length?S.couples[0].id:null;save();view();
-  }catch(e){msg('Код не підійшов. Перевірте, що його скопійовано повністю.');}
+async function cpCode(){try{await navigator.clipboard.writeText(cur.invite_code);toast('Код скопійовано.');}catch(e){toast('Виділіть код і скопіюйте вручну.');}}
+async function saveEdit(){
+  const v=id=>$(id).value.trim();if(!v('e1')||!v('e3')||!v('e5')){toast('Імена й дата обов’язкові.');return;}
+  mut(sb.from('couples').update({bride_name:v('e1').slice(0,80),bride_surname:v('e2').slice(0,80),groom_name:v('e3').slice(0,80),groom_surname:v('e4').slice(0,80),wedding_date:v('e5')}).eq('id',cur.id));
 }
-load();view();
+async function delCouple(){
+  if(!arm){arm=true;view();return;}
+  if(!await run(sb.from('couples').delete().eq('id',cur.id)))return;
+  arm=false;toDash();
+}
+async function leave(){
+  if(!arm){arm=true;view();return;}
+  if(!await run(sb.from('couple_members').delete().eq('couple_id',cur.id).eq('user_id',U.id)))return;
+  arm=false;cur=null;await loadCouples();if(ch)sb.removeChannel(ch);ch=null;view();
+}
+async function items(cid,c){
+  const T=(c.tasks||[]).map(t=>({couple_id:cid,title:String(t.t||'').slice(0,300)||'—',due_date:t.d||null,done:!!t.done}));
+  const E=(c.exp||[]).map(x=>({couple_id:cid,category:String(x.c||'').slice(0,200)||'—',amount:Math.max(0,Number(x.a)||0)}));
+  const G=(c.guests||[]).map(g=>({couple_id:cid,name:String(g.n||'').slice(0,200)||'—',status:['invited','confirmed','declined'].includes(g.s)?g.s:'invited'}));
+  if(T.length)await run(sb.from('tasks').insert(T));if(E.length)await run(sb.from('expenses').insert(E));if(G.length)await run(sb.from('guests').insert(G));
+}
+async function imp(){
+  let o;
+  try{o=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!o||!Array.isArray(o.couples))throw 0;}catch(e){toast('Код не підійшов. Перевірте, що його скопійовано повністю.');return;}
+  if(host()){
+    for(const c of o.couples){const n=await newCouple({bn:c.bn||'Наречена',bs:c.bs,gn:c.gn||'Наречений',gs:c.gs,date:c.date||new Date().toISOString().slice(0,10)},Number(c.budget)||0);if(n)await items(n.id,c);}
+    await loadCouples();
+  }else if(o.couples[0])await items(cur.id,o.couples[0]);
+  await reload();view();toast('Дані імпортовано.');
+}
+init();
 </script>
 </body>
 </html>
