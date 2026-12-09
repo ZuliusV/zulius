@@ -72,6 +72,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('uk-UA');
 const host=()=>P.role==='host';
+{const u=new URL(location.href),j=u.searchParams.get('join');
+ if(j){try{localStorage.setItem('pj',j.trim().toLowerCase().slice(0,32));}catch(e){}u.searchParams.delete('join');history.replaceState(null,'',u.pathname+u.search+u.hash);}}
+const pend=()=>{try{return localStorage.getItem('pj')||'';}catch(e){return'';}};
+const clearPend=()=>{try{localStorage.removeItem('pj');}catch(e){}};
 function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,4000);}
 const TR={'Invalid login credentials':'Невірний e-mail або пароль.','Email not confirmed':'Спершу підтвердіть e-mail за листом.','User already registered':'Цей e-mail уже зареєстровано.','invalid code':'Код не знайдено. Перевірте його.'};
 const tr=m=>TR[m]||(/at least|Password/i.test(m)?'Пароль має містити щонайменше 8 символів.':m);
@@ -83,6 +87,7 @@ const surn=c=>c.bride_surname&&c.groom_surname&&c.bride_surname!==c.groom_surnam
 
 /* ---------- старт і вхід ---------- */
 async function init(){
+  if(pend())mode='up';
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&U){U=null;cur=null;couples=[];view();}});
   const{data}=await sb.auth.getSession();
   if(data.session){U=data.session.user;await boot();}else{ready=true;view();}
@@ -91,16 +96,23 @@ async function boot(){
   const p=await sb.from('profiles').select('*').eq('id',U.id).maybeSingle();
   P=p.data||{role:'couple'};
   await loadCouples();
+  const j=await applyPend();
   ready=true;
-  if(!host()&&couples.length)await openC(couples[0].id);else view();
+  if(j){await openC(j);return;}
+  if(!host()&&couples.length===1)await openC(couples[0].id);else view();
 }
 async function loadCouples(){const r=await sb.from('couples').select('*').order('created_at');couples=r.data||[];}
+async function applyPend(){
+  const c=pend();if(!c)return null;clearPend();
+  const r=await run(sb.rpc('join_couple',{code:c}));if(!r)return null;
+  await loadCouples();toast('Вас додано до пари.');return r.data;
+}
 async function doAuth(){
   const email=$('em').value.trim(),pw=$('pw').value;
   if(!email||!pw){$('aerr').textContent='Вкажіть e-mail і пароль.';return;}
   $('go').disabled=true;
   if(mode==='up'){
-    const r=await sb.auth.signUp({email,password:pw,options:{data:{role:$('rl').value,display_name:$('dn').value.trim()},emailRedirectTo:location.origin+location.pathname}});
+    const r=await sb.auth.signUp({email,password:pw,options:{data:{role:$('rl').value,display_name:$('dn').value.trim()},emailRedirectTo:location.origin+location.pathname+(pend()?'?join='+encodeURIComponent(pend()):'')}});
     $('go').disabled=false;
     if(r.error){$('aerr').textContent=tr(r.error.message);return;}
     if(!r.data.session){$('v').innerHTML='<h2>Перевірте пошту</h2><p class="sub">Ми надіслали лист на '+esc(email)+'. Натисніть посилання в ньому, а потім увійдіть.</p><button onclick="mode=\'in\';view()">До входу</button>';return;}
@@ -120,11 +132,12 @@ function view(){
   if(!ready){return;}
   if(!U){r.innerHTML='<div class="pad" id="v">'+authH()+'</div>';return;}
   if(wiz){r.innerHTML='<div class="pad" id="v">'+wizH()+'</div>';return;}
-  if(!cur){r.innerHTML='<div class="pad" id="v">'+(host()?dashH():startH())+'</div>';return;}
+  if(!cur){r.innerHTML='<div class="pad" id="v">'+(host()||couples.length?dashH():startH())+'</div>';return;}
   r.innerHTML=appH();
+  if(tab==='more')loadPeople();
 }
 function authH(){
-  return '<h1 style="font-size:34px">Планувальник весілля</h1><p class="sub">Завдання, бюджет і гості, які бачать усі, хто веде підготовку.</p>'+
+  return '<h1 style="font-size:34px">Планувальник весілля</h1><p class="sub">Завдання, бюджет і гості, які бачать усі, хто веде підготовку.</p>'+(pend()?'<div class="card"><p class="note" style="margin:0">Вас запросили до планувальника весілля. Увійдіть або створіть акаунт, і пара відкриється автоматично.</p></div>':'')+
   '<div class="seg"><button class="'+(mode==='in'?'':'ghost')+'" onclick="mode=\'in\';view()">Вхід</button><button class="'+(mode==='up'?'':'ghost')+'" onclick="mode=\'up\';view()">Реєстрація</button></div><div class="card">'+
   (mode==='up'?'<label>Хто ви?</label><select id="rl"><option value="couple">Наречений або наречена</option><option value="host">Ведучий або підрядник</option></select><label>Ім’я</label><input id="dn" type="text" autocomplete="name">':'')+
   '<label>E-mail</label><input id="em" type="email" autocomplete="email"><label>Пароль</label><input id="pw" type="password" autocomplete="'+(mode==='up'?'new-password':'current-password')+'" placeholder="Не менше 8 символів"></div><p class="err" id="aerr"></p><button id="go" onclick="doAuth()">'+(mode==='up'?'Створити акаунт':'Увійти')+'</button>';
@@ -205,7 +218,7 @@ function appH(){
   const c=cur,n=daysLeft(c.wedding_date),b=c.budget==null?null:Number(c.budget),spent=D.exp.reduce((s,x)=>s+Number(x.amount),0),left=(b||0)-spent;
   const days=n>0?n+' дн.':n===0?'Сьогодні!':'Вже було';
   const T=[['tasks','Завдання'],['budget','Бюджет'],['guests','Гості'],['more','Ще']];
-  return '<div class="top"><div class="l1"><div><div class="nm">'+names(c)+'</div><div class="ds">'+surn(c)+(surn(c)?', ':'')+fdate(c.wedding_date)+'</div></div>'+(host()?'<button class="ghost small" onclick="toDash()">Мої пари</button>':'')+'</div>'+
+  return '<div class="top"><div class="l1"><div><div class="nm">'+names(c)+'</div><div class="ds">'+surn(c)+(surn(c)?', ':'')+fdate(c.wedding_date)+'</div></div>'+(host()||couples.length>1?'<button class="ghost small" onclick="toDash()">Мої пари</button>':'')+'</div>'+
   '<div class="st"><div class="stat"><span>До весілля</span><b>'+days+'</b></div><button class="stat'+(b&&left<0?' over':'')+'" onclick="go(\'budget\')"><span>Залишок бюджету</span><b>'+(b?fmt(left)+' грн':'Задати')+'</b></button></div></div>'+
   (tab==='tasks'?tasksH():tab==='budget'?budgetH(b,spent):tab==='guests'?guestsH():moreH())+
   '<div class="tabs">'+T.map(t=>'<button class="tab'+(tab===t[0]?' active':'')+'" onclick="go(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>';
@@ -243,10 +256,25 @@ function delGuest(id){mut(sb.from('guests').delete().eq('id',id));}
 
 function moreH(){
   const c=cur,mine=c.created_by===U.id;
-  return '<div class="card"><label>Код запрошення</label><div class="code">'+esc(c.invite_code)+'</div><p class="note">Надішліть цей код нареченим або ведучому. Вони реєструються й вводять його, після чого бачать ті самі дані. Ділитися кодом варто лише з тими, кому довіряєте.</p><button class="ghost" onclick="cpCode()">Скопіювати код</button></div>'+
+  return '<div class="card"><label>Запросити наречених або ведучого</label><p class="note">Надішліть посилання: людина реєструється або входить, і пара відкривається автоматично. Той, хто вже має акаунт, може також ввести код вручну на екрані «Мої пари». Ділитися варто лише з тими, кому довіряєте: хто має посилання, бачить усі дані пари.</p><div class="code">'+esc(c.invite_code)+'</div><div class="row"><button onclick="cpLink()">Скопіювати посилання</button><button class="ghost" onclick="cpCode()">Код</button>'+(mine?'<button class="ghost" onclick="regen()">Новий код</button>':'')+'</div></div><div class="card"><label>Хто має доступ</label><div id="ppl"><p class="note">Завантаження…</p></div></div>'+
   '<div class="card"><label>Наречена</label><input id="e1" placeholder="Ім’я" value="'+esc(c.bride_name)+'"><input id="e2" placeholder="Прізвище" value="'+esc(c.bride_surname)+'"><label>Наречений</label><input id="e3" placeholder="Ім’я" value="'+esc(c.groom_name)+'"><input id="e4" placeholder="Прізвище" value="'+esc(c.groom_surname)+'"><label>Дата весілля</label><input id="e5" type="date" value="'+esc(c.wedding_date)+'"><button onclick="saveEdit()">Зберегти зміни</button></div>'+
   '<div class="card"><label>Перенести дані зі старої версії</label><p class="note">Вставте резервний код зі старої версії застосунку. '+(host()?'Для кожної пари з коду створиться нова пара.':'Завдання, витрати й гості додадуться до цієї пари.')+'</p><textarea id="bk" rows="3"></textarea><button class="ghost" onclick="imp()">Імпортувати</button></div>'+
   '<div class="card"><div class="row"><button class="ghost" onclick="logout()">Вийти</button>'+(mine?'<button class="ghost" style="color:var(--danger);border-color:var(--danger)" onclick="delCouple()">'+(arm?'Підтвердити видалення':'Видалити пару')+'</button>':'<button class="ghost" onclick="leave()">'+(arm?'Підтвердити вихід':'Вийти з пари')+'</button>')+'</div></div>';
+}
+async function cpLink(){const u=location.origin+location.pathname+'?join='+cur.invite_code;try{await navigator.clipboard.writeText(u);toast('Посилання скопійовано.');}catch(e){toast(u);}}
+async function regen(){
+  if(!confirm('Старий код і посилання перестануть працювати. Люди, які вже приєдналися, збережуть доступ. Продовжити?'))return;
+  if(await run(sb.rpc('regenerate_invite',{cid:cur.id})))mut(Promise.resolve({}));
+}
+async function loadPeople(){
+  const id=cur.id,r=await sb.rpc('couple_people',{cid:id}),el=$('ppl');if(!el)return;
+  if(r.error||!r.data){el.innerHTML='<p class="note">Не вдалося завантажити список.</p>';return;}
+  const mine=cur.created_by===U.id;
+  el.innerHTML=r.data.map(p=>'<div class="item"><div class="t">'+esc(p.display_name||'Без імені')+(p.is_you?' (ви)':'')+'<div class="m">'+(p.member_role==='host'?'Ведучий':'Наречений або наречена')+'</div></div>'+(mine&&!p.is_you?'<button class="del" aria-label="Прибрати доступ" onclick="rmPerson(\''+p.user_id+'\')">&times;</button>':'')+'</div>').join('');
+}
+async function rmPerson(uid){
+  if(!confirm('Прибрати цю людину з доступу до пари?'))return;
+  if(await run(sb.rpc('remove_member',{cid:cur.id,uid})))loadPeople();
 }
 async function cpCode(){try{await navigator.clipboard.writeText(cur.invite_code);toast('Код скопійовано.');}catch(e){toast('Виділіть код і скопіюйте вручну.');}}
 async function saveEdit(){
